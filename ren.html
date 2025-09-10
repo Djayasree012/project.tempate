@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renessa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      scroll-behavior:smooth;
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      z-index: 1000;
+    }
+    .logo {
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #4CAF50;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+    .hero h1 {
+      font-size: 80px;
+      letter-spacing: 3px;
+    }
+    .hero p {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    /* About Us with Parallax */
+    .about {
+      background: url('https://images.unsplash.com/photo-1503264116251-35a269479413') no-repeat center center/cover;
+      background-attachment: fixed;
+      color: ghostwhite;
+      text-align: center;
+      padding: 120px 15%;
+      position: relative;
+    }
+    .about::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
+    .about-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: auto;
+      color:#ccc;
+    }
+    .about h2 {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+    .about .subtitle {
+      color: #e6dada;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .about hr {
+      width: 50px;
+      border: 1px solid #4CAF50;
+      margin: 20px auto;
+    }
+    .about .content {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.7;
+      color:white;
+    }
+    /* Media queries for mobile devices */
+@media (max-width: 768px) {
+  .about {
+    padding: 40px 20px;
+  }
+
+  .about-content h2 {
+    font-size: 28px;
+  }
+
+  .about-content .subtitle {
+    font-size: 16px;
+  }
+
+  .about-content .content {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: 30px 15px;
+  }
+
+  .about-content h2 {
+    font-size: 24px;
+  }
+
+  .about-content .subtitle {
+    font-size: 14px;
+  }
+
+  .about-content .content {
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 0 5px;
+  }
+}
+
+    .services {
+  padding: 50px 20px;
+  text-align: center;
+  background: #fff;
+}
+
+.service-cards {
+  display: flex;
+  justify-content: center;  
+  gap: 50px;                
+  flex-wrap: wrap;          
+}
+
+.service-cards .card {
+  background: none;         
+  box-shadow: none;         
+  border: none;             
+  text-align: center;       
+  padding: 0;               
+}
+
+.service-cards .card img {
+  display: block;
+  margin: 0 auto 15px;
+  width: 100px;
+  height: 100px;
+}
+
+.service-cards .card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.service-cards .card .circle {
+  font-size: 1rem;
+  font-weight: bold;
+  color: teal;
+  margin-top: 5px;
+}
+#services {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+#services h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+
+.subtitle {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+hr {
+  width: 60px;
+  height: 3px;
+  margin: 0 auto 40px;
+  background: #2ca79c;
+  border: none;
+}
+
+.service-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.service-boxes div {
+  text-align: center;
+}
+
+.icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  transition: transform 0.3s;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+}
+    /* Bottom 6 services */
+    .service-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+      text-align: center;
+    }
+    .box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .box:hover {
+      transform: translateY(-10px);
+    }
+    .box img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+    .box h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+    .box p {
+      font-size: 15px;
+      color: #555;
+    }
+    #team {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+#team h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+hr {
+  width: 60px;
+  height: 3px;
+  margin: 0 auto 40px;
+  background: #2ca79c;
+  border: none;
+}
+
+.team-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.member img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.member h3 {
+  margin: 10px 0;
+  font-size: 20px;
+  color: #222;
+}
+
+.member p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.social img {
+  width: 32px;
+  height: 32px;
+  margin: 0 5px;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.social img:hover {
+  transform: scale(1.2);
+}
+    /* Portfolio/Our Works Section */
+    .portfolio {
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .portfolio h2 {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .portfolio .subtitle {
+      color: #777;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .portfolio hr {
+      width: 50px;
+      border: 1px solid #4CAF50;
+      margin: 20px auto;
+    }
+
+    /* Filter buttons */
+    .portfolio-filter {
+      margin: 30px auto;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-filter button {
+      background: #f1f1f1;
+      border: none;
+      padding: 10px 25px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #555;
+      border-radius: 5px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .portfolio-filter button:hover,
+    .portfolio-filter button.active {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    /* Portfolio grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-item .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(76, 175, 80, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .portfolio-item:hover .overlay {
+      opacity: 1;
+    }
+
+    /* --- Price Table --- */
+.pricing {
+  padding: 80px 10%;
+  text-align: center;
+}
+.pricing-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.price-box {
+  flex: 1;
+  min-width: 250px;
+  border: 1px solid #ddd;
+  padding: 30px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+.price-box h2 {
+  font-size: 2rem;
+  margin: 20px 0;
+}
+.price-box button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: teal;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.price-box.highlight {
+  background: teal;
+  color: white;
+  transform: scale(1.1);
+}
+.price-box.highlight button {
+  background: white;
+  color: teal;
+}
+.price-box {
+  flex: 1;
+  min-width: 250px;
+  border: 1px solid #ddd;
+  padding: 30px;
+  border-radius: 10px;
+  transition: 0.3s;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Hover Effect */
+.price-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Hover effect for button */
+.price-box button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: teal;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.price-box button:hover {
+  background: darkcyan;
+}
+.blog {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.blog-container {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.blog-item {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  text-align: left;
+}
+
+.blog-img img {
+  max-width: 350px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.blog-content h3 {
+  color: teal;
+  margin-bottom: 15px;
+}
+
+.blog-content p {
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.blog-content a {
+  color: teal;
+  font-weight: bold;
+  text-decoration: none;
+}
+.blog-content a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive (for mobiles) */
+@media (max-width: 768px) {
+  .blog-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  .blog-img img {
+    max-width: 100%;
+  }
+}
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #333;
+      padding: 30px;
+    }
+
+    .blog-section {
+      display: flex;
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+      align-items: flex-start;
+    }
+
+    /* Video Box */
+    .video-box {
+      flex: 1;
+      max-width: 400px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      height: 250px;
+      border: none;
+    }
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+/* Blog card base */
+.blog-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transform: translateY(40px);
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* Add delay to each card */
+.blog-card:nth-child(1) { animation-delay: 0.2s; }
+.blog-card:nth-child(2) { animation-delay: 0.4s; }
+.blog-card:nth-child(3) { animation-delay: 0.6s; }
+
+.blog-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.blog-content {
+  padding: 20px;
+  text-align: left;
+}
+
+.blog-content h3 {
+  margin: 10px 0;
+  font-size: 20px;
+  transition: color 0.3s;
+}
+
+.blog-content a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #4CAF50;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+/* Hover effects */
+.blog-card:hover img {
+  transform: scale(1.05);
+}
+
+.blog-card:hover h3 {
+  color: #4CAF50;
+}
+
+.blog-card:hover a {
+  color: #2e7d32;
+}
+
+/* Animation keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+#testimonials {
+  text-align: center;
+  padding: 50px 20px;
+  background: #f9f9f9;
+}
+
+.testimonial-slider {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 20px;
+  animation: scroll 25s linear infinite;
+}
+
+.testimonial {
+  flex: 0 0 300px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.testimonial img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+/* Keyframes for infinite scroll */
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+ /* Contact */
+    .contact{padding:100px 50px;text-align:center;}
+    .contact-form{max-width:600px;margin:0 auto;text-align:left;}
+    .input-group{display:flex;align-items:center;margin-bottom:15px;border:1px solid #ccc;border-radius:4px;}
+    .input-group .icon{padding:10px;background:#f7f7f7;font-size:14px;color:#666;border-right:1px solid #ccc;}
+    .input-group input,.input-group textarea{flex:1;border:none;padding:10px;font-size:14px;}
+    .input-group textarea{resize:vertical;}
+    .contact button{padding:10px 20px;background:teal;color:#fff;border:none;border-radius:4px;cursor:pointer;transition:0.3s;}
+    .contact button:hover{background:#0a6464;}
+    .social-icons{margin-top:30px;}
+    .social-icons a{display:inline-block;margin:0 8px;width:40px;height:40px;line-height:40px;text-align:center;background:#5ec7b4;color:#fff;border-radius:4px;font-size:18px;transition:0.3s;}
+    .social-icons a:hover{background:#0a6464;}
+footer {
+  background-color: #111;   /* black background */
+  color: white;             /* white text */
+  text-align: center;       /* center text */
+  padding: 30px 0;          /* spacing inside */
+  margin-top: 50px;         /* keep gap above */
+  width: 100%;              /* make full width */
+  box-sizing: border-box;
+  border-color: #c42020;   /* safe sizing */
+}
+
+
+
+footer {
+  background: #111;
+  color: white;
+  padding: 30px 0;
+}
+
+footer h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+footer p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+footer span {
+  color: #28c3ab;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Renessa</div>
+    <nav>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Service</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#pricing">Price Table</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>RENESSA</h1>
+      <h2>Welcome to our world</h2>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="about-content">
+      <h2>ABOUT US</h2>
+      <p class="subtitle">We are here, Nothing to fear</p>
+      <hr>
+      <p class="content">
+        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries,
+         but also the leap into electronic typesetting,
+          remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="service-cards">
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/laptop.png" alt="Web Development">
+        <h3>Web Development</h3>
+        <div class="circle">90%</div>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/100/FF5252/android.png" alt="Android Development">
+        <h3>Android Development</h3>
+        <div class="circle">80%</div>
+      </div>
+      <div class="card">
+        <img src="https://img.icons8.com/ios-filled/100/2196F3/iphone.png" alt="iOS Development">
+        <h3>iOS Development</h3>
+        <div class="circle">75%</div>
+      </div>
+    </div>
+  <section id="services">
+  <h2>OUR SERVICES</h2>
+  <p class="subtitle">We are lucky to service people like you</p>
+  <hr>
+
+  <div class="service-boxes">
+    <div>
+      <div class="icon">⚙️</div>
+      <h3>Web Application</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud</p>
+    </div>
+    <div>
+      <div class="icon">💻</div>
+      <h3>Web Designing</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+    </div>
+    <div>
+      <div class="icon">🖼️</div>
+      <h3>Graphics Designing</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+    </div>
+    <div>
+      <div class="icon">🎮</div>
+      <h3>Game Development</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+    </div>
+    <div>
+      <div class="icon">💡</div>
+      <h3>Creative Ideas</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+    </div>
+    <div>
+      <div class="icon">📚</div>
+      <h3>Support</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+    </div>
+  </div>
+</section>
+  <section id="team" class="team">
+  <h2>OUR TEAM</h2>
+  <p class="subtitle">We can satisfy your demand</p>
+  <hr>
+
+  <div class="team-intro">
+    <p>
+      Our team is a blend of innovators, strategists, and creators who work together
+      to deliver exceptional digital experiences. From leadership to development,
+      we bring ideas to life with passion and precision.
+    </p>
+  </div>
+
+  <div class="team-container">
+    <div class="member">
+      <img src="https://themewagon.github.io/Renessa/img/Syed-Rezwanul-Haque.jpg" alt="CEO">
+      <h3>John Smith – CEO</h3>
+      <p>Visionary leader with 15+ years of experience in business strategy, product innovation, and team growth.</p>
+      <div class="social">
+        <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+        <img src="https://img.icons8.com/color/48/facebook.png" alt="Facebook">
+        <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft">
+      </div>
+    </div>
+
+    <div class="member">
+      <img src="https://themewagon.github.io/Renessa/img/Shahjahan-Jewel.jpg" alt="Head of Ideas">
+      <h3>Emily Davis – Head of Ideas</h3>
+      <p>Creative thinker turning concepts into strategies. Passionate about innovation and building future-ready solutions.</p>
+      <div class="social">
+        <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+        <img src="https://img.icons8.com/color/48/facebook.png" alt="Facebook">
+        <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft">
+      </div>
+    </div>
+
+    <div class="member">
+      <img src="https://themewagon.github.io/Renessa/img/nathan.jpg" alt="Project Manager">
+      <h3>Michael Johnson – Project Manager</h3>
+      <p>Expert in agile project management, ensuring smooth delivery and team coordination.</p>
+      <div class="social">
+        <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+        <img src="https://img.icons8.com/color/48/facebook.png" alt="Facebook">
+        <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft">
+      </div>
+    </div>
+      <div class="member">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKxg2gEXpRn7Pl4Kg-StvFuP1kKRi35y3eOA&s" alt="Client Relations Manager">
+      <h3>Sarah Lee – C R Manager</h3>
+      <p>Building strong and lasting relationships with clients through excellent communication.</p>
+      <div class="social">
+        <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+        <img src="https://img.icons8.com/color/48/facebook.png" alt="Facebook">
+        <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft">
+      </div>
+    </div>
+
+    <!-- Member 5 -->
+    <div class="member">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7DNj9d3oSQFAlIdRC3b9Qnq8TnpPMuz41ug&s" alt="Lead Developer">
+      <h3>David Miller – Lead Developer</h3>
+      <p>Specialist in Python, JavaScript, and cloud architecture. Leads the dev team to success.</p>
+      <div class="social">
+        <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+        <img src="https://img.icons8.com/color/48/facebook.png" alt="Facebook">
+        <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft">
+      </div>
+    </div>
+
+    <!-- Member 6 -->
+    <div class="member">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEIEMKvW-WebnWnxoyPlREmUGUGJILv9iTUw&s" alt="Designer">
+      <h3>Anna Brown – Designer</h3>
+      <p>Crafting intuitive UI/UX experiences and creative visuals that delight users.</p>
+      <div class="social">
+        <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+        <img src="https://img.icons8.com/color/48/facebook.png" alt="Facebook">
+        <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  ---
+
+  <section id="portfolio" class="portfolio">
+    <h2>OUR WORKS</h2>
+    <p class="subtitle">Take a look, Taste our cook</p>
+    <hr>
+    
+    <div class="portfolio-filter">
+      <button class="active">All</button>
+      <button>Web Design</button>
+      <button>Game</button>
+      <button>App</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+       <img src="https://themewagon.github.io/Renessa/img/web-design-1.jpg" alt="Web Design">
+      </div>
+      
+      <div class="portfolio-item">
+        <img src="https://themewagon.github.io/Renessa/img/game-2.jpg" alt="Game Development">
+        <div class="overlay">Game</div>
+      </div>
+      
+      <div class="portfolio-item">
+        <img src="https://themewagon.github.io/Renessa/img/app-1.jpg" alt="App UI">
+        <div class="overlay">App</div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="https://themewagon.github.io/Renessa/img/web-design-2.jpg" alt="Web Design on devices">
+        <div class="overlay">Web Design</div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="https://themewagon.github.io/Renessa/img/game-1.jpg" alt="Another Web Design">
+        <div class="overlay">Web Design</div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="https://themewagon.github.io/Renessa/img/app-2.jpg" alt="Creative Workspace">
+        <div class="overlay">Web Design</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+  <h2>PRICE TABLE</h2>
+  <p class="subtitle">So flexible, More comfortable</p>
+  <hr>
+
+  <div class="pricing-container">
+    <div class="price-box">
+      <h3>FREE</h3>
+      <p>1 Website</p>
+      <p>1 Year Updates</p>
+      <p>No Email Support</p>
+      <h2>$0</h2>
+      <button>BUY NOW</button>
+    </div>
+
+    <div class="price-box highlight">
+      <h3>BUSINESS</h3>
+      <p>Unlimited Websites</p>
+      <p>1 Year Updates</p>
+      <p>1 Year Email Support</p>
+      <h2>$90</h2>
+      <button>BUY NOW</button>
+    </div>
+
+    <div class="price-box">
+      <h3>PREMIUM</h3>
+      <p>Unlimited Websites</p>
+      <p>Lifetime Updates</p>
+      <p>Lifetime Email Support</p>
+      <h2>$190</h2>
+      <button>BUY NOW</button>
+    </div>
+  </div>
+</section>
+<section id="blog" class="blog">
+  <h2>OUR BLOG</h2>
+  <p class="subtitle">Sharing knowledge, Accepting challenge.</p>
+  <hr>
+
+  <div class="blog-container">
+    <!-- Blog Item 1 -->
+    <div class="blog-item">
+      <div class="blog-img">
+        <img src="https://themewagon.github.io/Renessa/img/design1.png" alt="Blog 1">
+      </div>
+      <div class="blog-content">
+        <h3>FLAT & MODERN TREND DESIGN</h3>
+        <p>Diur apelligh to luriem rorde ist thuir quire contears foresa irmde narelair muiers lirguen luirem joires porfelas wateir ogespear pesae. Irmde gues narelair muiers lirguen luirem joires porf wateir ogeepear pesae. Diur tol apelligh to luriem rorde ist thuir quire contears foresa irmde narelair muiers lirguen luirem joires porfelas quie wateir ogespear pesae. Irmde gues narelair muiers lirguen luirem joires porf wateir ogeepear pesae
+        </p>
+        <a href="#">...Read more</a>
+      </div>
+    </div>
+
+    <!-- Blog Item 2 -->
+    <div class="blog-item">
+      <div class="blog-img">
+        <img src="https://themewagon.github.io/Renessa/img/blog3.png" alt="Blog 2">
+      </div>
+      <div class="blog-content">
+        <h3>CLEAN & RESPONSIVE LAYOUT</h3>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc faucibus dictum ex, nec convallis mauris consequat sed.
+        </p>
+        <a href="#">...Read more</a>
+      </div>
+    </div>
+  </div>
+</section>
+ <div class="blog-section">
+    <!-- Video -->
+    <div class="video-box">
+<iframe width="287" height="316" src="https://www.youtube.com/embed/DN__D5ixme0" title="Cellphones of the Future @FutureTech" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <!-- Blog Content -->
+    <div class="blog-content">
+      <h2>MAKE UP FOREVER - TRES VICHY</h2>
+      <p>
+        Diur apelligh to luriem rorde ist thu ir quire contears foresa irmde narelair muiers lirguen luirem 
+        joires porfelas quie wateir ogeepear pesae. Irmde gues narelair muiers lirguen luirem joires porf 
+        wateir ogeepear pesae. …<a href="#" class="read-more">Read more</a>
+      </p>
+
+      <div class="blog-meta">
+        <p><span>Date:</span> 14/February/2013 
+        <span>By:</span> Zyanya Peredo 
+        <span>In:</span> Photography, Print, Design</p>
+      </div>
+
+      <div class="share">
+        Share this post: 
+        <a href="#">Facebook</a> | 
+        <a href="#">Twitter</a> | 
+        <a href="#">Google+</a>
+      </div>
+    </div>
+  </div>
+  <!-- Blog -->
+  <section id="blog">
+    <div class="blog-grid">
+      <div class="blog-card card-hover">
+        <img src="https://themewagon.github.io/Renessa/img/global_focus.jpg" alt="Blog 1">
+        <div class="blog-content">
+          <span class="date">Aug 20, 2025</span>
+          <h3>Creative Web Design Trends</h3>
+          <p>Discover the latest design trends that make websites more interactive and user-friendly.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+
+  <div class="blog-card card-hover">
+        <img src="data:image/jpeg;base64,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" alt="Blog 2">
+        <div class="blog-content">
+          <span class="date">Aug 12, 2025</span>
+          <h3>Scaling Apps for Millions</h3>
+          <p>Learn how to build scalable applications that can handle millions of users efficiently.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card card-hover">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa807LZYzKRwH6vOOad2pHF9MrCWfuAfnSTA&s" alt="Blog 3">
+        <div class="blog-content">
+          <span class="date">Aug 01, 2025</span>
+          <h3>Top 10 Graphic Design Tips</h3>
+          <p>Explore practical tips to make your graphic designs stand out and attract more attention.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- Testimonials -->
+<section id="testimonials">
+  <h2 class="section-title">Testimonials</h2>
+  <div class="testimonial-slider">
+    <div class="testimonial-track">
+      <div class="testimonial card-hover">
+        <img src="https://themewagon.github.io/Renessa/img/client1.png" alt="">
+        <p>"Renessa team did a fantastic job. Highly recommended!"</p>
+        <h4>- Happy Client</h4>
+      </div>
+
+      <div class="testimonial card-hover">
+        <img src="https://themewagon.github.io/Renessa/img/client2.jpg" alt="">
+        <p>"Excellent service and great communication throughout the project."</p>
+        <h4>- Satisfied Client</h4>
+      </div>
+
+      <div class="testimonial card-hover">
+        <img src="https://themewagon.github.io/Renessa/img/client3.png" alt="">
+        <p>"Professional team with creative solutions. Loved working with them!"</p>
+        <h4>- Loyal Client</h4>
+      </div>
+
+      <div class="testimonial card-hover">
+        <img src="https://themewagon.github.io/Renessa/img/client1.png" alt="">
+        <p>"Renessa team did a fantastic job. Highly recommended!"</p>
+        <h4>- Happy Client</h4>
+      </div>
+      <div class="testimonial card-hover">
+        <img src="https://themewagon.github.io/Renessa/img/client2.jpg" alt="">
+        <p>"Excellent service and great communication throughout the project."</p>
+        <h4>- Satisfied Client</h4>
+      </div>
+      <div class="testimonial card-hover">
+        <img src="https://themewagon.github.io/Renessa/img/client3.png" alt="">
+        <p>"Professional team with creative solutions. Loved working with them!"</p>
+        <h4>- Loyal Client</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+  <section id="contact" class="contact">
+    <h2 class="section-title">STAY CONNECTED</h2>
+    <p style="margin-bottom:30px;">We want to connect people like you.</p>
+
+    <form class="contact-form card-hover">
+      <div class="input-group">
+        <span class="icon">👤</span>
+        <input type="text" placeholder="Name">
+      </div>
+      <div class="input-group">
+        <span class="icon">✉️</span>
+        <input type="email" placeholder="Email address">
+      </div>
+      <div class="input-group">
+        <span class="icon">🏷️</span>
+        <input type="text" placeholder="Subject">
+      </div>
+      <div class="input-group">
+        <span class="icon">💬</span>
+        <textarea rows="5" placeholder="Your Message"></textarea>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="social-icons">
+      <a href="#">f</a>
+      <a href="#">🐦</a>
+      <a href="#">G+</a>
+      <a href="#">📸</a>
+      <a href="#">📌</a>
+      <a href="#">💬</a>
+    </div>
+  </section>
+
+<!-- Footer -->
+  <footer>
+    <h2>Renessa</h2>
+    <p>© 2014 Technext. Designed and Developed by <span>Themewagon</span></p>
+  </footer>
+
+</body>
+</html>
