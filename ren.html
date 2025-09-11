@@ -48,6 +48,61 @@
     nav ul li a:hover {
       color: #4CAF50;
     }
+    @media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  header nav ul li a {
+    display: block;
+    padding: 10px;
+    width: 100%;
+    background: #222;
+    border-radius: 5px;
+  }
+
+  .hero-text h1 {
+    font-size: 40px;
+  }
+
+  .hero-text h2 {
+    font-size: 18px;
+  }
+}
+
+/* 📱 Extra small screens (phones < 480px) */
+@media (max-width: 480px) {
+  header {
+    padding: 10px 15px;
+  }
+
+  header .logo {
+    font-size: 20px;
+  }
+
+  header nav ul li a {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text h2 {
+    font-size: 16px;
+  }
+}
+    
 
     /* Hero */
     .hero {
@@ -730,37 +785,38 @@ hr {
     .social-icons a{display:inline-block;margin:0 8px;width:40px;height:40px;line-height:40px;text-align:center;background:#5ec7b4;color:#fff;border-radius:4px;font-size:18px;transition:0.3s;}
     .social-icons a:hover{background:#0a6464;}
 footer {
-  background-color: #111;   /* black background */
-  color: white;             /* white text */
-  text-align: center;       /* center text */
-  padding: 30px 0;          /* spacing inside */
-  margin-top: 50px;         /* keep gap above */
-  width: 100%;              /* make full width */
+  background-color: #111;   
+  color: white;           
+  text-align: center;      
+  padding: 30px 0;          
+  margin-top: 50px;         
+  width: 100%;              
   box-sizing: border-box;
-  border-color: #c42020;   /* safe sizing */
+  border-color: #c42020;   
 }
 
 
-
-footer {
-  background: #111;
-  color: white;
-  padding: 30px 0;
-}
 
 footer h2 {
-  margin: 0;
-  font-size: 22px;
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: white;
 }
 
 footer p {
-  font-size: 14px;
-  margin-top: 10px;
+    font-size: 14px;
+    margin: 0;
 }
 
-footer span {
-  color: #28c3ab;
+footer a {
+    color: #00bcd4;
+    text-decoration: none;
 }
+
+footer a:hover {
+    text-decoration: underline;
+}
+
 
 html, body {
   margin: 0;
@@ -1204,8 +1260,9 @@ html, body {
 <!-- Footer -->
   <footer>
     <h2>Renessa</h2>
-    <p>© 2014 Technext. Designed and Developed by <span>Themewagon</span></p>
+    <p>© 2025 Technext. Designed and Developed by <a href="#">Themewagon</a></p>
   </footer>
+
 
 </body>
 </html>
